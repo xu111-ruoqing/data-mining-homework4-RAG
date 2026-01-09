@@ -1,0 +1,43 @@
+[model]
+# 嵌入模型：使用 Hugging Face 模型名称，会自动下载
+embedding_model_name = "BAAI/bge-small-zh-v1.5"
+# 或使用本地路径（如果已下载）：
+# embedding_model_name = "/path/to/your/local/model"
+
+# 生成模型：使用 Hugging Face 模型名称
+generation_model_name = "Qwen/Qwen2.5-0.5B"
+# 或使用本地路径（如果已下载）：
+# generation_model_name = "/path/to/your/local/model"
+
+embedding_dim = 512
+
+[milvus]
+# Milvus 服务地址（本地或远程）
+data_path = "127.0.0.1:19530"
+collection_name = "medical_rag_lite"
+index_metric_type = "L2"
+index_type = "IVF_FLAT"
+index_params = { nlist = 128 }
+search_params = { nprobe = 16 }
+
+[data]
+# 数据文件路径
+data_file = "./data/processed_data.json"
+max_articles_to_index = 500
+database_path = "./document_metadata.db"
+
+[generation]
+max_new_tokens = 512
+temperature = 0.3
+top_p = 0.9
+repetition_penalty = 1.1
+
+[search]
+top_k = 5
+similarity_threshold = 0.0
+
+[security]
+max_query_length = 1000
+max_concurrent_queries = 5
+query_timeout = 60.0
+rate_limit_per_minute = 30
